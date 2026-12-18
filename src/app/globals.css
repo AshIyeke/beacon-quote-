@@ -1,26 +1,45 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Beacon Originals design tokens (from the Beacon Originals design system) */
+@theme {
+  --color-navy: #0b1220;
+  --color-navy-2: #14233b;
+  --color-navy-line: #24324b;
+  --color-blue: #4169ff;
+  --color-blue-strong: #2f55e8;
+  --color-blue-ink: #2447d1;
+  --color-blue-soft: #8fa6ff;
+  --color-ivory: #f5f2ea;
+  --color-ivory-line: #e2ddd0;
+  --color-grey: #a6adbb;
+  --color-slate: #596273;
+  --radius-card: 14px;
+  --font-sans: var(--font-familjen), "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+/* Shared form styles for the admin */
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-ivory-line bg-white px-3 py-2.5 text-[15px] text-navy outline-none focus:border-blue-strong focus:ring-2 focus:ring-blue-strong/20;
+  }
+  .label {
+    @apply flex flex-col gap-1.5 text-sm text-slate;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-navy px-5 text-[15px] font-semibold text-ivory hover:bg-navy-2 disabled:opacity-50;
+  }
+  .btn-blue {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full bg-blue-strong px-5 text-[15px] font-semibold text-white hover:bg-blue-ink;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-ivory-line bg-white px-5 text-[15px] text-navy hover:border-slate;
+  }
+  .card {
+    @apply rounded-card border border-ivory-line bg-white p-6;
+  }
 }
